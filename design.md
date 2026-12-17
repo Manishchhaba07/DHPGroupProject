@@ -104,7 +104,7 @@ The US EPA scale is defined once in CSS (`--aqi-*`) and once in JS (`AQI.scale` 
   - **Below 1180px** the links collapse into a hamburger menu: a full-width dropdown that closes when you tap a link.
 - **Content**: `.main-content` is centred, at most 1200px wide (1400px with `.main-content--wide` on City Map), with 40px/24px padding (28px/16px on mobile).
 - **Page header**: `.page-header` contains an h1 and a `.lead`, with 32px of space below.
-- **Footer** (`.site-footer`): three columns (about with a GitHub link, Explore, More) above a bottom data-source line. It becomes two columns below 720px.
+- **Footer** (`.site-footer`): three columns (about with a GitHub link, Explore, More) above a bottom line crediting AQI.in, IQAir, AirNow and the inspiration video, with a link to `/about#credits`. It becomes two columns below 720px.
 - Breakpoints: **1180px** (navbar), **900px** (two-column grids become one), **720px** (mobile spacing, footer), **560px** (small phones).
 
 ### 1.7 Components
@@ -122,6 +122,8 @@ The US EPA scale is defined once in CSS (`--aqi-*`) and once in JS (`AQI.scale` 
 - **Modals** (Trends, Rankings): a blurred dark overlay, a `--surface` panel with a strong border, and a round close button at top right.
 - **Callout** (Home conclusion): a teal-to-blue tinted gradient with a teal border.
 - **Source note**: 0.82rem muted text below sections.
+- **Credit card** (About `#credits`): an icon tile, source name, what it was used for, and an external-link URL. The inspiration callout uses a soft red YouTube-style tint.
+- Anchor targets get `scroll-margin-top` so they clear the fixed navbar.
 
 ### 1.8 Charts and maps
 
@@ -179,3 +181,4 @@ The US EPA scale is defined once in CSS (`--aqi-*`) and once in JS (`AQI.scale` 
 |---|---|---|---|
 | 2026-12-17 | Baseline recorded | `design.md` | Starting point before the redesign |
 | 2026-12-17 | **Unified theme and layout.** Moved pages to Jinja templates with a shared base, navbar and footer. Added `theme.css` tokens and components and `site.js` (AQI helpers, chart defaults, nav toggle, scroll reveal). Removed welcome pop-ups. Restyled every page on the shared system. Home and About were rebuilt. Rankings and Insights moved from purple to teal, and About from blue to teal. Graphs bars are coloured by AQI. City Map is dark with a themed legend. CDNs pinned. Dead files removed. | `app.py`, `templates/*`, `static/css/*`, `static/js/*` | Fix design issues 1–13 and make all pages one product |
+| 2026-12-17 | Added data source credits (AQI.in, IQAir, AirNow) and the inspiration video credit to a new About section, the footer and the README. Anchor links now clear the navbar. | `templates/about.html`, `templates/partials/footer.html`, `static/css/about.css`, `static/css/theme.css`, `README.md` | Credit the scraped data sources and the project's inspiration |

@@ -94,3 +94,58 @@
   color: #00201d;
   font-weight: 700;
 }
+
+/* Credits */
+.about-section code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--surface-3);
+  color: var(--text);
+  font-size: 0.88em;
+}
+.credit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.credit-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-body);
+  transition: border-color var(--ease), transform var(--ease);
+}
+.credit-card:hover { color: var(--text-body); border-color: var(--brand); transform: translateY(-2px); }
+.credit-card > i {
+  flex: 0 0 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+.credit-card h3 { margin: 0 0 4px; }
+.credit-card p { margin: 0 0 8px; font-size: 0.9rem; }
+.credit-card__url { color: var(--brand); font-size: 0.82rem; font-weight: 600; }
+.credit-card__url i { font-size: 0.75em; margin-left: 3px; }
+
+.inspiration {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 18px 20px;
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+}
+.inspiration > i { color: #ff4e45; font-size: 1.8rem; margin-top: 2px; }
+.inspiration h3 { margin: 0 0 4px; }
+.inspiration p { margin: 0; }
+
+.credit-note { margin: 20px 0 0; font-size: 0.85rem; color: var(--text-muted); }

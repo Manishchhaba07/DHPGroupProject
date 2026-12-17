@@ -41,9 +41,10 @@
       <i class="fas fa-database"></i>
       <h3>Data sources</h3>
       <ul>
-        <li><a href="https://www.iqair.com/world-air-quality-report" target="_blank" rel="noopener noreferrer">IQAir World Air Quality Report</a></li>
-        <li><a href="https://www.aqi.in/in" target="_blank" rel="noopener noreferrer">AQI.in: Indian city AQI</a></li>
-        <li><a href="https://www.who.int/health-topics/air-pollution" target="_blank" rel="noopener noreferrer">WHO air pollution data</a></li>
+        <li><a href="https://www.aqi.in/in" target="_blank" rel="noopener noreferrer">AQI.in</a></li>
+        <li><a href="https://www.iqair.com/in-en/air-quality/india/rajasthan" target="_blank" rel="noopener noreferrer">IQAir</a></li>
+        <li><a href="https://www.airnow.gov/aqi/aqi-basics/" target="_blank" rel="noopener noreferrer">AirNow (US EPA)</a></li>
+        <li><a href="#credits">Full credits below</a></li>
       </ul>
     </div>
   </div>
@@ -109,5 +110,56 @@
     <li><span class="step-number">3</span><div><h3>Compare</h3><p>Use Graphs and Rankings to compare countries and regions side by side.</p></div></li>
     <li><span class="step-number">4</span><div><h3>Gain insights</h3><p>Visit Insights for deeper analysis, patterns and key findings.</p></div></li>
   </ol>
+</section>
+
+<section class="about-section card scroll-animate" id="credits">
+  <h2>Credits &amp; acknowledgements</h2>
+  <p>
+    The air quality data in this dashboard was collected by web scraping the public websites below and saved as CSV files
+    (in <code>static/data/</code>), which the dashboard now reads directly. All credit for the underlying measurements
+    belongs to these sources.
+  </p>
+  <div class="credit-grid">
+    <a class="credit-card" href="https://www.aqi.in/in" target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-city"></i>
+      <div>
+        <h3>AQI.in</h3>
+        <p>City-level air quality readings for India.</p>
+        <span class="credit-card__url">aqi.in/in <i class="fas fa-arrow-up-right-from-square"></i></span>
+      </div>
+    </a>
+    <a class="credit-card" href="https://www.iqair.com/in-en/air-quality/india/rajasthan" target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-earth-asia"></i>
+      <div>
+        <h3>IQAir</h3>
+        <p>Air quality data and rankings for Indian cities and countries worldwide.</p>
+        <span class="credit-card__url">iqair.com <i class="fas fa-arrow-up-right-from-square"></i></span>
+      </div>
+    </a>
+    <a class="credit-card" href="https://www.airnow.gov/aqi/aqi-basics/" target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-book-open"></i>
+      <div>
+        <h3>AirNow (US EPA)</h3>
+        <p>AQI categories, colour scale and health guidance used across the dashboard.</p>
+        <span class="credit-card__url">airnow.gov <i class="fas fa-arrow-up-right-from-square"></i></span>
+      </div>
+    </a>
+  </div>
+
+  <div class="inspiration">
+    <i class="fab fa-youtube"></i>
+    <div>
+      <h3>Inspiration</h3>
+      <p>
+        The idea to build this project and raise awareness about air pollution among students came from
+        <a href="https://youtu.be/Fzs5fEbT4ic" target="_blank" rel="noopener noreferrer">Dhruv Rathee's video on air pollution</a>.
+      </p>
+    </div>
+  </div>
+
+  <p class="credit-note">
+    This is a student project made for educational purposes. It is not affiliated with or endorsed by any of the sources above.
+    Figures reflect the data at the time it was collected and may differ from current readings.
+  </p>
 </section>
 {% endblock %}

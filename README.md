@@ -68,3 +68,17 @@ CSV files in `static/data/`:
 - `polluted_COUNTRIES.csv`: country AQI by year (2018–2024) and population
 - `updated_polluted_cities_with_coordinates.csv`: monthly city AQI with latitude and longitude
 - `AQI and Lat Long of Countries.csv`: city AQI by country with pollutant breakdown (CO, ozone, NO2, PM2.5) and coordinates
+
+The data was collected by web scraping the sources below and saved as these CSV files. The scraping scripts are not part of this repository, because the app only needs the CSVs.
+
+## Credits
+
+**Data sources** (all credit for the underlying measurements belongs to them):
+
+- [AQI.in](https://www.aqi.in/in): city-level air quality readings for India
+- [IQAir](https://www.iqair.com/in-en/air-quality/india/rajasthan): air quality data and rankings for Indian cities and countries worldwide
+- [AirNow (US EPA)](https://www.airnow.gov/aqi/aqi-basics/): AQI categories, colour scale and health guidance
+
+**Inspiration:** the idea to build this project and raise awareness about air pollution among students came from [Dhruv Rathee's video on air pollution](https://youtu.be/Fzs5fEbT4ic).
+
+This is a student project made for educational purposes and is not affiliated with or endorsed by any of the sources above.

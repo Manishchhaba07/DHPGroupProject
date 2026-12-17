@@ -417,3 +417,6 @@ table { border-collapse: collapse; width: 100%; }
 
 /* Headings directly inside cards don't need section spacing */
 .card > h2:first-child { margin-top: 0; }
+
+/* Keep anchor targets (e.g. /about#credits) clear of the fixed navbar */
+[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
