@@ -2,7 +2,9 @@
 
 An interactive dashboard for exploring global and Indian air-quality (AQI) data: country rankings, yearly trends (2018–2024), monthly city-level AQI on a map, comparisons, graphs and insights.
 
-**Live demo:** _coming soon_
+**Live demo:** [dhpgroupproject.onrender.com](https://dhpgroupproject.onrender.com/)
+
+> Hosted on Render's free plan: the first visit after a period of inactivity can take 30–60 seconds while the server wakes up.
 
 ## Tech stack
 
