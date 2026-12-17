@@ -1,9 +1,4 @@
 document.addEventListener('DOMContentLoaded', function() {
-  // Welcome box animation
-  setTimeout(function() {
-    document.getElementById("welcomeBox").style.display = "block";
-  }, 500);
-
   // Scroll animations
   const scrollElements = document.querySelectorAll(".scroll-animate");
   
@@ -44,34 +39,34 @@ let rowsPerPage = 10;
 
 // Health impact information by AQI level
 const healthImpacts = {
-  good: {
+  'good': {
     title: "Good",
-    color: "#4CAF50",
-    description: "Air quality is considered satisfactory, and air pollution poses little or no risk.",
+    description: "Air quality is satisfactory, and air pollution poses little or no risk.",
     recommendations: "Ideal for outdoor activities and exercise."
   },
-  moderate: {
+  'moderate': {
     title: "Moderate",
-    color: "#FFC107",
-    description: "Air quality is acceptable; however, for some pollutants there may be a moderate health concern for a very small number of people who are unusually sensitive to air pollution.",
-    recommendations: "Active children and adults, and people with respiratory disease, such as asthma, should limit prolonged outdoor exertion."
+    description: "Air quality is acceptable; however, there may be a moderate health concern for a very small number of people who are unusually sensitive to air pollution.",
+    recommendations: "Unusually sensitive people should consider limiting prolonged outdoor exertion."
   },
-  unhealthy: {
+  'usg': {
+    title: "Unhealthy for Sensitive Groups",
+    description: "Members of sensitive groups may experience health effects. The general public is less likely to be affected.",
+    recommendations: "Children, older adults and people with heart or lung disease should limit prolonged outdoor exertion."
+  },
+  'unhealthy': {
     title: "Unhealthy",
-    color: "#FF9800",
-    description: "Members of sensitive groups may experience health effects. The general public is not likely to be affected.",
-    recommendations: "Active children and adults, and people with respiratory disease, such as asthma, should limit prolonged outdoor exertion."
+    description: "Everyone may begin to experience health effects; members of sensitive groups may experience more serious effects.",
+    recommendations: "Sensitive groups should avoid prolonged outdoor exertion; everyone else should limit it."
   },
-  veryUnhealthy: {
+  'very-unhealthy': {
     title: "Very Unhealthy",
-    color: "#F44336",
-    description: "Health warnings of emergency conditions. The entire population is more likely to be affected.",
-    recommendations: "Active children and adults, and people with respiratory disease, such as asthma, should avoid all outdoor exertion; everyone else should limit outdoor exertion."
+    description: "Health alert: the risk of health effects is increased for everyone.",
+    recommendations: "Sensitive groups should avoid all outdoor exertion; everyone else should limit outdoor exertion."
   },
-  hazardous: {
+  'hazardous': {
     title: "Hazardous",
-    color: "#7E0023",
-    description: "Health alert: everyone may experience more serious health effects.",
+    description: "Health warning of emergency conditions: everyone is more likely to be affected.",
     recommendations: "Everyone should avoid all outdoor exertion."
   }
 };
@@ -529,58 +524,49 @@ function showCountryDetail(index) {
   modalAnalysisBody.innerHTML = '';
   
   const years = [2024, 2023, 2022, 2021, 2020, 2019, 2018];
-  let previousValue = null;
-  
-  for (let i = 0; i < country.years.length; i++) {
-    const year = years[i];
-    const value = country.years[i];
-    
-    if (value !== null) {
-      const row = document.createElement('tr');
-      
-      // Year cell
-      const yearCell = document.createElement('td');
-      yearCell.textContent = year;
-      row.appendChild(yearCell);
-      
-      // AQI value cell
-      const valueCell = document.createElement('td');
-      valueCell.textContent = value.toFixed(1);
-      valueCell.className = getAQIClass(value);
-      row.appendChild(valueCell);
-      
-      // Change cell
-      const changeCell = document.createElement('td');
-      if (previousValue !== null) {
-        const change = value - previousValue;
-        const changePercent = (change / previousValue) * 100;
-        const changeIcon = change < 0 ? '↓' : '↑';
-        changeCell.innerHTML = `<span class="${change < 0 ? 'change-down' : 'change-up'}">${changeIcon} ${Math.abs(changePercent).toFixed(1)}%</span>`;
+  // Pair years with values (newest first), then compare each year with the
+  // closest OLDER year that has data, so "Improved" means AQI went down over time.
+  const points = years
+    .map((year, i) => ({ year, value: country.years[i] }))
+    .filter(p => p.value !== null);
+
+  points.forEach((point, idx) => {
+    const { year, value } = point;
+    const older = points[idx + 1] || null;
+    const row = document.createElement('tr');
+
+    const yearCell = document.createElement('td');
+    yearCell.textContent = year;
+    row.appendChild(yearCell);
+
+    const valueCell = document.createElement('td');
+    valueCell.textContent = value.toFixed(1);
+    valueCell.className = getAQIClass(value);
+    row.appendChild(valueCell);
+
+    const changeCell = document.createElement('td');
+    const statusCell = document.createElement('td');
+    if (older) {
+      const change = value - older.value;
+      const changePercent = (change / older.value) * 100;
+      const changeIcon = change < 0 ? '↓' : '↑';
+      changeCell.innerHTML = `<span class="${change < 0 ? 'change-down' : 'change-up'}" title="vs ${older.year}">${changeIcon} ${Math.abs(changePercent).toFixed(1)}%</span>`;
+      if (Math.abs(change) < 1) {
+        statusCell.innerHTML = '<span class="status-stable">Stable</span>';
+      } else if (change < 0) {
+        statusCell.innerHTML = '<span class="status-improved">Improved</span>';
       } else {
-        changeCell.textContent = '-';
+        statusCell.innerHTML = '<span class="status-worsened">Worsened</span>';
       }
-      row.appendChild(changeCell);
-      
-      // Status cell
-      const statusCell = document.createElement('td');
-      if (previousValue !== null) {
-        const change = value - previousValue;
-        if (Math.abs(change) < 1) {
-          statusCell.innerHTML = '<span class="status-stable">Stable</span>';
-        } else if (change < 0) {
-          statusCell.innerHTML = '<span class="status-improved">Improved</span>';
-        } else {
-          statusCell.innerHTML = '<span class="status-worsened">Worsened</span>';
-        }
-      } else {
-        statusCell.textContent = '-';
-      }
-      row.appendChild(statusCell);
-      
-      modalAnalysisBody.appendChild(row);
-      previousValue = value;
+    } else {
+      changeCell.textContent = '-';
+      statusCell.textContent = '-';
     }
-  }
+    row.appendChild(changeCell);
+    row.appendChild(statusCell);
+
+    modalAnalysisBody.appendChild(row);
+  });
   
   // Add health impact section
   const healthImpactSection = createHealthImpactSection(currentAQI);
@@ -616,13 +602,13 @@ function createCountryChart(country) {
       datasets: [{
         label: 'AQI Value',
         data: chartData,
-        backgroundColor: 'rgba(3, 218, 198, 0.1)',
-        borderColor: '#03dac6',
+        backgroundColor: Theme.alpha(Theme.brand, 0.12),
+        borderColor: Theme.brand,
         borderWidth: 2,
-        pointBackgroundColor: '#03dac6',
-        pointBorderColor: '#03dac6',
-        pointHoverBackgroundColor: '#fff',
-        pointHoverBorderColor: '#03dac6',
+        pointBackgroundColor: chartData.map(p => AQI.color(p.y)),
+        pointBorderColor: Theme.surface,
+        pointHoverBackgroundColor: chartData.map(p => AQI.color(p.y)),
+        pointHoverBorderColor: '#fff',
         pointRadius: 5,
         pointHoverRadius: 7,
         fill: true,
@@ -640,13 +626,9 @@ function createCountryChart(country) {
           title: {
             display: true,
             text: 'Year',
-            color: '#e0e0e0'
-          },
-          grid: {
-            color: 'rgba(255, 255, 255, 0.05)'
           },
           ticks: {
-            color: '#e0e0e0',
+            
             stepSize: 1,
             callback: function(value) {
               return value;
@@ -657,13 +639,8 @@ function createCountryChart(country) {
           title: {
             display: true,
             text: 'AQI Value',
-            color: '#e0e0e0'
-          },
-          grid: {
-            color: 'rgba(255, 255, 255, 0.05)'
           },
           ticks: {
-            color: '#e0e0e0'
           }
         }
       },
@@ -683,23 +660,14 @@ function createCountryChart(country) {
             },
             afterLabel: function(context) {
               const aqi = context.raw.y;
-              let category = "Good";
-              
-              if (aqi > 300) category = "Hazardous";
-              else if (aqi > 200) category = "Very Unhealthy";
-              else if (aqi > 150) category = "Unhealthy";
-              else if (aqi > 100) category = "Unhealthy for Sensitive Groups";
-              else if (aqi > 50) category = "Moderate";
+              const category = AQI.label(aqi);
               
               return `Category: ${category}`;
             }
           }
         }
       },
-      animation: {
-        duration: 1500,
-        easing: 'easeOutQuart'
-      }
+      animation: { duration: 600 }
     }
   });
 }
@@ -717,20 +685,13 @@ function createHealthImpactSection(aqi) {
   if (aqi === null) {
     impactInfo = {
       title: "Unknown",
-      color: "#777",
+      color: "#8d9aa8",
       description: "No AQI data available for this country.",
       recommendations: "Cannot provide health recommendations without AQI data."
     };
-  } else if (aqi <= 50) {
-    impactInfo = healthImpacts.good;
-  } else if (aqi <= 100) {
-    impactInfo = healthImpacts.moderate;
-  } else if (aqi <= 200) {
-    impactInfo = healthImpacts.unhealthy;
-  } else if (aqi <= 300) {
-    impactInfo = healthImpacts.veryUnhealthy;
   } else {
-    impactInfo = healthImpacts.hazardous;
+    const lvl = AQI.level(aqi);
+    impactInfo = Object.assign({ color: lvl.color }, healthImpacts[lvl.key]);
   }
   
   const impactGrid = document.createElement('div');
@@ -791,14 +752,7 @@ function createHealthImpactSection(aqi) {
 
 function getAQIClass(value) {
   if (value === null) return 'no-data';
-  if (value <= 50) return 'aqi-good';
-  if (value <= 100) return 'aqi-moderate';
-  if (value <= 200) return 'aqi-unhealthy';
-  return 'aqi-hazardous';
-}
-
-function closeWelcome() {
-  document.getElementById("welcomeBox").style.display = "none";
+  return 'aqi-' + AQI.level(value).key;
 }
 
 function closeCountryModal() {

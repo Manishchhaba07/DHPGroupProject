@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Graphs: AQI Country Comparison{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/graphs.css') }}">{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/graphs.js') }}" defer></script>{% endblock %}
+
+{% block content %}
+<header class="page-header fade-in">
+  <h1><i class="fas fa-chart-column"></i> Graphs: AQI Country Comparison</h1>
+  <p class="lead">See the 10 most polluted countries for any year, or pick up to three countries to compare their trends from 2018 to 2024.</p>
+</header>
+
+<div class="controls card scroll-animate">
+  <div class="control-group">
+    <label for="graphType">Graph type</label>
+    <select id="graphType">
+      <option value="bar">Bar: top 10 countries</option>
+      <option value="line">Line: compare countries</option>
+    </select>
+  </div>
+
+  <div id="lineChartControls">
+    <div class="control-group">
+      <label for="country1">Country 1</label>
+      <select id="country1"></select>
+    </div>
+    <div class="control-group">
+      <label for="country2">Country 2</label>
+      <select id="country2"></select>
+    </div>
+    <div class="control-group">
+      <label for="country3">Country 3</label>
+      <select id="country3"></select>
+    </div>
+  </div>
+
+  <div class="control-group" id="yearGroup">
+    <label id="yearLabel" for="yearSelect">Year</label>
+    <select id="yearSelect">
+      <option value="2024">2024</option>
+      <option value="2023">2023</option>
+      <option value="2022">2022</option>
+      <option value="2021">2021</option>
+      <option value="2020">2020</option>
+      <option value="2019">2019</option>
+      <option value="2018">2018</option>
+    </select>
+  </div>
+
+  <button id="updateGraph" class="btn btn-primary" type="button"><i class="fas fa-rotate"></i> Update graph</button>
+</div>
+
+<div class="chart-card card scroll-animate">
+  <div class="chart-box">
+    <canvas id="aqiChart" role="img" aria-label="AQI chart"></canvas>
+  </div>
+  <div id="noDataMessage" class="data-message hidden">
+    <i class="fas fa-circle-exclamation"></i>
+    <p>Some data points are missing because they were not reported on the official sources.</p>
+  </div>
+</div>
+
+<ul class="aqi-legend scroll-animate" aria-label="AQI categories">
+  <li class="aqi-good"><span class="swatch"></span><span>Good<small>0–50</small></span></li>
+  <li class="aqi-moderate"><span class="swatch"></span><span>Moderate<small>51–100</small></span></li>
+  <li class="aqi-usg"><span class="swatch"></span><span>Unhealthy for Sensitive Groups<small>101–150</small></span></li>
+  <li class="aqi-unhealthy"><span class="swatch"></span><span>Unhealthy<small>151–200</small></span></li>
+  <li class="aqi-very-unhealthy"><span class="swatch"></span><span>Very Unhealthy<small>201–300</small></span></li>
+  <li class="aqi-hazardous"><span class="swatch"></span><span>Hazardous<small>301+</small></span></li>
+</ul>
+{% endblock %}

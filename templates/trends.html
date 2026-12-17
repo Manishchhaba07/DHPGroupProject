@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}Country AQI Trends{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/trends.css') }}">{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/trends.js') }}" defer></script>{% endblock %}
+
+{% block content %}
+<header class="page-header fade-in">
+  <h1><i class="fas fa-chart-line"></i> Country AQI Trends</h1>
+  <p class="lead">
+    Air quality trends across countries from 2018 to 2024. Compare historical data to spot improvements,
+    deteriorations and global patterns. Click a country for its year-by-year breakdown.
+  </p>
+</header>
+
+<div class="controls-panel scroll-animate">
+    <div class="search-container">
+      <input type="text" id="countrySearch" placeholder="Search for a country..." class="search-input" aria-label="Search for a country">
+      <button id="searchButton" class="search-button" aria-label="Search"><i class="fas fa-search"></i></button>
+    </div>
+
+    <div class="filter-container">
+      <div class="filter-group">
+        <label for="sortBy">Sort By:</label>
+        <select id="sortBy" class="filter-select">
+          <option value="rank">Rank (Highest AQI First)</option>
+          <option value="name">Country Name</option>
+          <option value="aqi">Current AQI (2024)</option>
+          <option value="improvement">Most Improved</option>
+          <option value="worsened">Most Worsened</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="regionFilter">Region:</label>
+        <select id="regionFilter" class="filter-select">
+          <option value="all">All Regions</option>
+          <option value="asia">Asia</option>
+          <option value="africa">Africa</option>
+          <option value="europe">Europe</option>
+          <option value="northAmerica">North America</option>
+          <option value="southAmerica">South America</option>
+          <option value="oceania">Oceania</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="data-summary scroll-animate">
+    <div class="data-card">
+      <div class="card-icon"><i class="fas fa-globe-asia"></i></div>
+      <h3>Countries Tracked</h3>
+      <p class="data-value">–</p>
+    </div>
+
+    <div class="data-card">
+      <div class="card-icon"><i class="fas fa-calendar-alt"></i></div>
+      <h3>Years of Data</h3>
+      <p class="data-value">–</p>
+    </div>
+
+    <div class="data-card">
+      <div class="card-icon"><i class="fas fa-arrow-trend-down"></i></div>
+      <h3>Global Trend</h3>
+      <p class="data-value">–</p>
+    </div>
+
+    <div class="data-card">
+      <div class="card-icon"><i class="fas fa-exclamation-triangle"></i></div>
+      <h3>Critical Level</h3>
+      <p class="data-value">–</p>
+    </div>
+  </div>
+
+  <div class="table-wrapper scroll-animate">
+    <table class="trends-table">
+      <thead>
+        <tr>
+          <th class="rank-column">Rank</th>
+          <th class="country-column">Country</th>
+          <th class="population-column">Population</th>
+          <th class="aqi-column">AQI (2024)</th>
+          <th class="trend-column">Trend (7 Years)</th>
+          <th class="action-column">Details</th>
+        </tr>
+      </thead>
+      <tbody id="trendsTableBody">
+        <!-- Table will be populated by JavaScript -->
+        <tr>
+          <td colspan="6" class="loading-message">Loading country data...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination scroll-animate" id="pagination">
+    <!-- Pagination will be populated by JavaScript -->
+  </div>
+
+  <!-- Detailed Country Modal -->
+  <div id="countryDetailModal" class="modal">
+    <div class="modal-content">
+      <button type="button" class="close-modal" onclick="closeCountryModal()" aria-label="Close">&times;</button>
+      <div id="modalContent">
+        <div class="modal-header">
+          <h2 id="modalCountryName">Country Name</h2>
+          <div class="modal-badge" id="modalAqiBadge">AQI: 50</div>
+        </div>
+        
+        <div class="modal-stats">
+          <div class="stat-item">
+            <span class="stat-label">Population:</span>
+            <span class="stat-value" id="modalPopulation">--</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Rank (2024):</span>
+            <span class="stat-value" id="modalRank">--</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">7-Year Change:</span>
+            <span class="stat-value" id="modalTrend">--</span>
+          </div>
+        </div>
+        
+        <div class="modal-chart-container">
+          <canvas id="modalChart"></canvas>
+        </div>
+        
+        <div class="modal-analysis">
+          <h3>Year-by-Year Analysis</h3>
+          <table class="analysis-table">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>AQI Value</th>
+                <th>Change</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="modalAnalysisBody">
+              <!-- Will be populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

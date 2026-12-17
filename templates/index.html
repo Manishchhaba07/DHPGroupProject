@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}Global Air Quality Report 2024{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">{% endblock %}
+
+{% block content %}
+<section class="hero fade-in">
+  <p class="eyebrow"><i class="fas fa-globe"></i> World Air Quality Report 2024</p>
+  <h1 class="page-title">Global Air Quality Report, 2024</h1>
+  <p class="lead">
+    A look at air pollution across <strong>140 countries</strong> and more than <strong>5,750 cities</strong>,
+    using data from over 15,000 monitoring stations, and what it means for public health.
+  </p>
+  <div class="hero__actions">
+    <a class="btn btn-primary" href="/trends"><i class="fas fa-chart-line"></i> Explore trends</a>
+    <a class="btn btn-ghost" href="/city-view"><i class="fas fa-map-location-dot"></i> Open city map</a>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat card">
+      <span class="stat__value">7.6%</span>
+      <span class="stat__label">of cities met the WHO PM2.5 guideline (5 µg/m³)</span>
+    </div>
+    <div class="stat card">
+      <span class="stat__value">97.7%</span>
+      <span class="stat__label">of cities in Asia failed to meet the standard</span>
+    </div>
+    <div class="stat card">
+      <span class="stat__value">13 / 20</span>
+      <span class="stat__label">of the world's most polluted cities are in India</span>
+    </div>
+  </div>
+</section>
+
+<h2 class="scroll-animate"><i class="fas fa-earth-africa"></i> Most polluted countries in 2024</h2>
+<ol class="rank-cards scroll-animate">
+  <li class="card">
+    <span class="rank-cards__pos">1</span>
+    <div>
+      <h3>Chad</h3>
+      <p>Recorded an average AQI of 91.8, the most polluted country in the world for 2024 and the worst in Central Africa.</p>
+    </div>
+  </li>
+  <li class="card">
+    <span class="rank-cards__pos">2</span>
+    <div>
+      <h3>Bangladesh</h3>
+      <p>Second worst globally, with not a single month of good air quality during 2024.</p>
+    </div>
+  </li>
+  <li class="card">
+    <span class="rank-cards__pos">3</span>
+    <div>
+      <h3>Pakistan</h3>
+      <p>Cities like Peshawar and Lahore frequently recorded AQI levels well above the unhealthy threshold.</p>
+    </div>
+  </li>
+  <li class="card">
+    <span class="rank-cards__pos">5</span>
+    <div>
+      <h3>India</h3>
+      <p>
+        Average PM2.5 of 50.6 µg/m³, ten times the WHO limit. Byrnihat, on the Assam–Meghalaya border, was the most
+        polluted city worldwide (128.2 µg/m³), followed by New Delhi (107 µg/m³). Industrial and vehicle emissions,
+        plus weather that traps pollutants near the ground, drive these levels.
+      </p>
+    </div>
+  </li>
+</ol>
+<p class="source-note">Sources: Indian Express, Wikipedia, and <a href="https://www.iqair.com/in-en/world-most-polluted-countries" target="_blank" rel="noopener noreferrer">IQAir</a>.</p>
+
+<h2 class="scroll-animate"><i class="fas fa-city"></i> Most polluted cities in India (2024)</h2>
+<ul class="city-list scroll-animate">
+  <li class="aqi-unhealthy"><span>New Delhi</span><span class="aqi-pill">169</span></li>
+  <li class="aqi-unhealthy"><span>Greater Noida</span><span class="aqi-pill">166</span></li>
+  <li class="aqi-unhealthy"><span>Noida</span><span class="aqi-pill">161</span></li>
+  <li class="aqi-unhealthy"><span>Ghaziabad</span><span class="aqi-pill">159</span></li>
+  <li class="aqi-unhealthy"><span>Faridabad</span><span class="aqi-pill">154</span></li>
+  <li class="aqi-unhealthy"><span>Gurgaon</span><span class="aqi-pill">154</span></li>
+  <li class="aqi-unhealthy"><span>Bhiwadi</span><span class="aqi-pill">153</span></li>
+  <li class="aqi-usg"><span>Patna</span><span class="aqi-pill">145</span></li>
+</ul>
+<p class="source-note">Annual average AQI. <a href="/ranking">See full rankings <i class="fas fa-arrow-right"></i></a></p>
+
+<h2 class="scroll-animate"><i class="fas fa-industry"></i> Causes of air pollution</h2>
+<div class="cause-grid scroll-animate">
+  <article class="card">
+    <i class="fas fa-car cause-icon"></i>
+    <h3>Vehicle emissions</h3>
+    <p>Road transport emits <span class="highlight">NOₓ</span>, <span class="highlight">CO</span> and particulate matter. Vehicles account for about <span class="highlight">30% of PM2.5</span> in major cities (WHO).</p>
+    <a href="https://en.wikipedia.org/wiki/Vehicle_emissions_control" target="_blank" rel="noopener noreferrer">Read more</a>
+  </article>
+  <article class="card">
+    <i class="fas fa-industry cause-icon"></i>
+    <h3>Industrial activity</h3>
+    <p>Industry releases <span class="highlight">SO₂</span>, <span class="highlight">NO₂</span> and VOCs that cause smog and acid rain. In India it makes up about <span class="highlight">21% of emissions</span>.</p>
+    <a href="https://en.wikipedia.org/wiki/Industrial_waste" target="_blank" rel="noopener noreferrer">Read more</a>
+  </article>
+  <article class="card">
+    <i class="fas fa-helmet-safety cause-icon"></i>
+    <h3>Construction &amp; road dust</h3>
+    <p>Unregulated construction releases PM10 and PM2.5. The CSE estimates it contributes <span class="highlight">over 30% of PM2.5</span> in cities like Delhi.</p>
+    <a href="https://en.wikipedia.org/wiki/Fugitive_dust" target="_blank" rel="noopener noreferrer">Read more</a>
+  </article>
+  <article class="card">
+    <i class="fas fa-tractor cause-icon"></i>
+    <h3>Agricultural burning</h3>
+    <p>Stubble burning in northern India releases PM2.5, methane and ammonia, up to <span class="highlight">35% of Delhi's pollution</span> in peak winter.</p>
+    <a href="https://en.wikipedia.org/wiki/Agricultural_pollution" target="_blank" rel="noopener noreferrer">Read more</a>
+  </article>
+  <article class="card">
+    <i class="fas fa-fire cause-icon"></i>
+    <h3>Waste burning</h3>
+    <p>Open burning of municipal and plastic waste emits black carbon, dioxins and furans, up to <span class="highlight">11% of PM2.5</span> in Indian cities.</p>
+    <a href="https://en.wikipedia.org/wiki/Open_burning_of_waste" target="_blank" rel="noopener noreferrer">Read more</a>
+  </article>
+  <article class="card">
+    <i class="fas fa-wind cause-icon"></i>
+    <h3>Natural causes</h3>
+    <p>Dust storms, wildfires and volcanoes cause temporary spikes. Dust from the <span class="highlight">Thar Desert</span> raises PM10 across north-west India in summer.</p>
+    <a href="https://simple.wikipedia.org/wiki/Air_pollution" target="_blank" rel="noopener noreferrer">Read more</a>
+  </article>
+</div>
+
+<h2 class="scroll-animate"><i class="fas fa-heart-pulse"></i> Health impact</h2>
+<p class="scroll-animate">Air pollution is a major threat to global health, contributing to a wide range of serious conditions.</p>
+<ul class="impact-list scroll-animate">
+  <li><i class="fas fa-heart-crack"></i><div><strong>Premature deaths.</strong> The WHO links air pollution to about <span class="highlight">6.7 million premature deaths a year</span>, 4.2 million of them from outdoor air.</div></li>
+  <li><i class="fas fa-lungs"></i><div><strong>Heart and lung disease.</strong> Long exposure to PM2.5 and NO₂ raises the risk of heart disease, stroke, COPD and lung cancer.</div></li>
+  <li><i class="fas fa-child"></i><div><strong>Children's health.</strong> Polluted air causes acute lower respiratory infections and impairs lung development, especially in busy urban areas.</div></li>
+  <li><i class="fas fa-baby"></i><div><strong>Pregnancy and infants.</strong> Linked to up to <span class="highlight">6 million premature births</span> and 3 million low-birth-weight babies each year.</div></li>
+  <li><i class="fas fa-brain"></i><div><strong>Brain health.</strong> Recent studies suggest pollutants may contribute to neurodegenerative diseases such as Alzheimer's and Parkinson's.</div></li>
+</ul>
+<p class="source-note">Source: Wikipedia.</p>
+
+<section class="callout scroll-animate">
+  <h2><i class="fas fa-circle-check"></i> Conclusion</h2>
+  <p>
+    Air pollution is not just an environmental problem but a <span class="highlight">public health emergency</span>.
+    High AQI levels in cities like Delhi and Lahore show the urgent need for reform. Governments, communities and individuals need to:
+  </p>
+  <ul>
+    <li>Enforce stricter emission standards.</li>
+    <li>Promote clean energy and public transport.</li>
+    <li>Raise awareness and support community-led environmental efforts.</li>
+    <li>Invest in air quality monitoring and data-driven policy.</li>
+  </ul>
+</section>
+{% endblock %}

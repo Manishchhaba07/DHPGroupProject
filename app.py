@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, request, render_template
 from flask_cors import CORS
 import pandas as pd
 # import os
@@ -11,37 +11,35 @@ CORS(app)  # Enable CORS
 
 @app.route('/')
 def home():
-    return send_from_directory('static/html', 'enhanced_index.html')
+    return render_template('index.html')
 
 @app.route('/compare')
 def compare_page():
-    return send_from_directory('static/html', 'enhanced_compare.html')
+    return render_template('compare.html', use_charts=True)
 
 @app.route('/trends')
 def trends():
-    return send_from_directory('static/html', 'enhanced_trends.html')
+    return render_template('trends.html', use_charts=True)
 
 @app.route('/graphs')
 def open_graphs():
-    return send_from_directory('static/html', 'graphs.html')
+    return render_template('graphs.html', use_charts=True)
 
 @app.route('/ranking')
 def ranking():
-    return send_from_directory('static/html', 'ranking.html')
+    return render_template('ranking.html', use_charts=True)
 
 @app.route('/insights')
 def insights():
-    return send_from_directory('static/html', 'insights.html')
-
-# Export data route has been removed as requested
+    return render_template('insights.html', use_charts=True)
 
 @app.route('/city-view')
 def city_view():
-    return send_from_directory('static/html', 'city_view.html')
+    return render_template('city_view.html')
 
 @app.route('/about')
 def about():
-    return send_from_directory('static/html', 'about.html')
+    return render_template('about.html')
 
 # ========== API ROUTES ==========
 

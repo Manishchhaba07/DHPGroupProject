@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% block title %}Air Quality Insights{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/insights.css') }}">{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/insights.js') }}" defer></script>{% endblock %}
+
+{% block content %}
+<header class="page-header fade-in">
+  <h1><i class="fas fa-lightbulb"></i> Air Quality Insights</h1>
+  <p class="lead">Seasonal patterns, geographic hotspots and comparisons drawn from the 2024 AQI data.</p>
+</header>
+
+<div class="intro-card card">
+  <h2>Understanding Air Quality in 2024</h2>
+  <p>
+    This dashboard provides comprehensive insights into global air quality trends, highlighting patterns 
+    and significant findings from our analysis of AQI data across 140 countries and thousands of cities.
+  </p>
+  <p>
+    Our insights focus on identifying seasonal patterns, geographic hotspots, and comparative analysis
+    to help understand the complex dynamics of air pollution worldwide.
+  </p>
+</div>
+
+<div class="tab-container">
+  <div class="tab-buttons" role="tablist">
+    <button class="tab-btn active" data-tab="tab-stats" type="button" role="tab">Key Statistics</button>
+    <button class="tab-btn" data-tab="tab-charts" type="button" role="tab">Monthly Trends</button>
+    <button class="tab-btn" data-tab="tab-analysis" type="button" role="tab">Comparative Analysis</button>
+    <button class="tab-btn" data-tab="tab-findings" type="button" role="tab">Key Findings</button>
+  </div>
+  
+  <div id="tab-stats" class="tab-content active">
+    <div class="stat-grid" id="stats-container">
+      <!-- Stats will be populated by JavaScript -->
+      <div class="stat-card">
+        <div class="stat-label">Loading statistics...</div>
+        <div class="stat-value">--</div>
+      </div>
+    </div>
+  </div>
+  
+  <div id="tab-charts" class="tab-content">
+    <div class="chart-container card">
+      <h2>Monthly AQI Trends (2024)</h2>
+      <p>This chart shows the average global AQI values by month, highlighting seasonal patterns in air pollution.</p>
+      <div class="chart-wrapper">
+        <canvas id="monthly-trends-chart"></canvas>
+      </div>
+    </div>
+    
+    <div class="insights-grid">
+      <div class="insight-card card">
+        <h3>Winter Pollution Spike</h3>
+        <p>
+          Air quality consistently worsens during winter months (November through February) across most regions.
+          This is primarily due to increased heating needs, temperature inversions that trap pollutants,
+          and in some regions, seasonal agricultural burning.
+        </p>
+      </div>
+      
+      <div class="insight-card card">
+        <h3>Summer Improvements</h3>
+        <p>
+          The months of June through August show significantly better air quality globally.
+          Improved ventilation conditions, reduced heating emissions, and in some regions,
+          monsoon rains that wash away pollutants contribute to this seasonal improvement.
+        </p>
+      </div>
+      
+      <div class="insight-card card">
+        <h3>Regional Variations</h3>
+        <p>
+          While the general pattern shows winter peaks in pollution, some regions like 
+          Southeast Asia show different patterns due to factors such as seasonal forest fires
+          and different monsoon timings.
+        </p>
+      </div>
+    </div>
+  </div>
+  
+  <div id="tab-analysis" class="tab-content">
+    <div class="chart-container card">
+      <h2>Most vs. Least Polluted Countries (2024)</h2>
+      <p>Comparison between the top 5 most polluted and top 5 least polluted countries based on average AQI values.</p>
+      <div class="chart-wrapper">
+        <canvas id="comparative-chart"></canvas>
+      </div>
+    </div>
+    
+    <div class="insights-grid">
+      <div class="insight-card card">
+        <h3>Economic Development Correlation</h3>
+        <p>
+          Analysis shows a notable correlation between economic development stage and air quality.
+          Rapidly industrializing nations with less stringent environmental regulations tend to
+          experience worse air quality compared to developed economies that have implemented
+          more advanced emission control technologies.
+        </p>
+      </div>
+      
+      <div class="insight-card card">
+        <h3>Population Density Impact</h3>
+        <p>
+          Countries with high population density, particularly in urban centers, show
+          significantly higher pollution levels. The concentration of vehicle emissions,
+          industrial activities, and energy production in limited geographic areas
+          contributes to this pattern.
+        </p>
+      </div>
+      
+      <div class="insight-card card">
+        <h3>Geographic Factors</h3>
+        <p>
+          Countries with challenging geographical features like valley basins, surrounding
+          mountains, or areas prone to temperature inversions face unique air quality challenges.
+          These natural features can trap pollution and prevent dispersion, regardless of
+          emission levels.
+        </p>
+      </div>
+    </div>
+  </div>
+  
+  <div id="tab-findings" class="tab-content">
+    <div class="key-findings card">
+      <h2>Key Findings from 2024 AQI Analysis</h2>
+      <ul class="findings-list" id="findings-list">
+        <!-- Findings will be populated by JavaScript -->
+        <li class="finding-item">
+          <span class="finding-icon"><i class="fas fa-spinner fa-spin"></i></span>
+          <div class="finding-content">Loading findings...</div>
+        </li>
+      </ul>
+    </div>
+    
+    <div class="insights-grid">
+      <div class="insight-card card">
+        <h3>WHO Guideline Compliance</h3>
+        <p>
+          Only a small fraction of monitored cities worldwide meet the WHO guideline of 5 μg/m³
+          for annual average PM2.5 concentration. This highlights the global nature of the air
+          quality challenge and the need for widespread improvements.
+        </p>
+      </div>
+      
+      <div class="insight-card card">
+        <h3>Improvement Trends</h3>
+        <p>
+          Despite ongoing challenges, many regions have shown gradual improvement in air quality
+          compared to baseline measurements from 2018. This suggests that pollution control
+          measures, policy changes, and technological improvements are having positive effects.
+        </p>
+      </div>
+      
+      <div class="insight-card card">
+        <h3>Climate Change Connection</h3>
+        <p>
+          Our analysis suggests a bidirectional relationship between air quality and climate change.
+          While climate change can worsen air quality through increased wildfires and changed weather patterns,
+          many of the sources of air pollutants are also major contributors to greenhouse gas emissions.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card methodology">
+  <h3>Methodology Notes</h3>
+  <p>
+    The insights presented are based on analysis of AQI data collected from over 15,000 monitoring
+    stations worldwide. Data has been validated and normalized according to US EPA standards.
+    Statistical significance testing has been applied where relevant.
+  </p>
+  <p>
+    Population data is sourced from official national statistics and United Nations population
+    estimates. Economic classifications follow World Bank definitions.
+  </p>
+</div>
+{% endblock %}

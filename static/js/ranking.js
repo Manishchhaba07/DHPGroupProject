@@ -107,12 +107,7 @@ function getAQIClass(value) {
 }
 
 function getAQIColor(value) {
-    if (value <= 50) return '#00e400';
-    if (value <= 100) return '#ffff00';
-    if (value <= 150) return '#ff7e00';
-    if (value <= 200) return '#ff0000';
-    if (value <= 300) return '#99004c';
-    return '#7e0023';
+    return AQI.color(value);
 }
 
 function renderMostPollutedList(data) {
@@ -266,8 +261,9 @@ async function createRankingChart(data, view) {
                 label: 'AQI Value',
                 data: chartData.values,
                 backgroundColor: chartData.colors,
-                borderColor: chartData.colors.map(color => color === '#ffff00' ? '#999900' : color), // Darker border for yellow
-                borderWidth: 1
+                borderColor: chartData.colors.map(color => color === '#ffff00' ? '#b3b300' : color), // Darker border for yellow
+                borderWidth: 1,
+                borderRadius: 4
             }]
         },
         options: {
@@ -278,23 +274,14 @@ async function createRankingChart(data, view) {
                     beginAtZero: true,
                     title: {
                         display: true,
-                        text: 'AQI Value',
-                        color: '#e0e0e0'
-                    },
-                    grid: {
-                        color: 'rgba(200, 200, 200, 0.1)'
+                        text: 'AQI Value'
                     },
                     ticks: {
-                        color: '#e0e0e0'
                     }
                 },
                 x: {
-                    grid: {
-                        color: 'rgba(200, 200, 200, 0.1)'
-                    },
                     ticks: {
-                        color: '#e0e0e0',
-                        maxRotation: 45,
+                                                maxRotation: 45,
                         minRotation: 45
                     }
                 }
@@ -307,8 +294,7 @@ async function createRankingChart(data, view) {
                         size: 18,
                         weight: 'bold'
                     },
-                    color: '#e0e0e0',
-                    padding: {
+                                        padding: {
                         top: 10,
                         bottom: 20
                     }
@@ -317,7 +303,6 @@ async function createRankingChart(data, view) {
                     display: false
                 },
                 tooltip: {
-                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
                     titleFont: {
                         size: 16
                     },
@@ -409,19 +394,16 @@ function showCountryDetails(country) {
         
         <div class="health-impact">
             <h3>Health Impact Analysis</h3>
-            <div class="health-risk-indicator" style="background-color: ${getAQIColor(country.aqi)}">
+            <div class="health-risk-indicator" style="background-color: ${getAQIColor(country.aqi)}; color: ${country.aqi > 200 ? '#fff' : '#111'}">
                 <span class="risk-level">Risk Level: ${healthRisk}</span>
             </div>
             <p>${healthDescription}</p>
         </div>
         
         <div class="detail-actions">
-            <button class="detail-action-btn">
-                <i class="fas fa-file-export"></i> Export Data
-            </button>
-            <button class="detail-action-btn">
-                <i class="fas fa-chart-line"></i> View Trends
-            </button>
+            <a class="btn btn-ghost" href="/trends">
+                <i class="fas fa-chart-line"></i> View trends
+            </a>
         </div>
     `;
     
@@ -503,7 +485,7 @@ function showCityDetails(city) {
                     label: 'Monthly AQI',
                     data: monthlyValues,
                     backgroundColor: monthlyColors,
-                    borderColor: monthlyColors.map(color => color === '#ffff00' ? '#999900' : color),
+                    borderColor: monthlyColors.map(color => color === '#ffff00' ? '#b3b300' : color),
                     borderWidth: 1
                 }]
             },
@@ -515,22 +497,13 @@ function showCityDetails(city) {
                         beginAtZero: true,
                         title: {
                             display: true,
-                            text: 'AQI Value',
-                            color: '#e0e0e0'
-                        },
-                        grid: {
-                            color: 'rgba(200, 200, 200, 0.1)'
+                            text: 'AQI Value'
                         },
                         ticks: {
-                            color: '#e0e0e0'
                         }
                     },
                     x: {
-                        grid: {
-                            color: 'rgba(200, 200, 200, 0.1)'
-                        },
                         ticks: {
-                            color: '#e0e0e0'
                         }
                     }
                 },
@@ -540,8 +513,7 @@ function showCityDetails(city) {
                         text: 'Monthly AQI Variation (2024)',
                         font: {
                             size: 16
-                        },
-                        color: '#e0e0e0'
+                        }
                     },
                     tooltip: {
                         callbacks: {

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}India City AQI Map{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/city_view.css') }}">
+{% endblock %}
+{% block head_scripts %}<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/city_view.js') }}" defer></script>{% endblock %}
+{% block main_class %}main-content--wide{% endblock %}
+
+{% block content %}
+<header class="page-header fade-in">
+  <h1><i class="fas fa-map-location-dot"></i> India City AQI Map</h1>
+  <p class="lead">Monthly air quality for cities across India in 2024. Marker size and colour show the AQI. Click a marker for details.</p>
+</header>
+
+<div class="map-toolbar card">
+  <div class="map-toolbar__field">
+    <label for="month-selector">Month</label>
+    <select id="month-selector">
+      <option value="Jan">January</option>
+      <option value="Feb">February</option>
+      <option value="Mar">March</option>
+      <option value="Apr">April</option>
+      <option value="May">May</option>
+      <option value="Jun">June</option>
+      <option value="Jul">July</option>
+      <option value="Aug">August</option>
+      <option value="Sep">September</option>
+      <option value="Oct">October</option>
+      <option value="Nov">November</option>
+      <option value="Dec">December</option>
+    </select>
+  </div>
+  <div id="data-status" class="map-status" role="status">Loading city data...</div>
+</div>
+
+<div id="map" class="map" aria-label="Map of India showing city AQI"></div>
+
+<div class="map-info card">
+  <h2>How to read the map</h2>
+  <p>Each circle is a city, coloured by its average AQI for the selected month on the US EPA scale. Bigger circles mean higher AQI.</p>
+  <ul class="aqi-legend" aria-label="AQI categories">
+    <li class="aqi-good"><span class="swatch"></span><span>Good<small>0–50</small></span></li>
+    <li class="aqi-moderate"><span class="swatch"></span><span>Moderate<small>51–100</small></span></li>
+    <li class="aqi-usg"><span class="swatch"></span><span>Unhealthy for Sensitive Groups<small>101–150</small></span></li>
+    <li class="aqi-unhealthy"><span class="swatch"></span><span>Unhealthy<small>151–200</small></span></li>
+    <li class="aqi-very-unhealthy"><span class="swatch"></span><span>Very Unhealthy<small>201–300</small></span></li>
+    <li class="aqi-hazardous"><span class="swatch"></span><span>Hazardous<small>301+</small></span></li>
+  </ul>
+</div>
+{% endblock %}

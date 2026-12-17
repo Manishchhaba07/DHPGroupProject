@@ -13,8 +13,9 @@ document.addEventListener('DOMContentLoaded', function() {
     const noDataMessage = document.getElementById('noDataMessage');
     
     // Add event listeners
-    graphType.addEventListener('change', handleGraphTypeChange);
+    graphType.addEventListener('change', () => { handleGraphTypeChange(); updateGraph(); });
     updateButton.addEventListener('click', updateGraph);
+    [yearSelect, country1, country2, country3].forEach(el => el.addEventListener('change', updateGraph));
     
     // Initial setup
     fetchCountryData();
@@ -22,9 +23,9 @@ document.addEventListener('DOMContentLoaded', function() {
     // Handle graph type change
     function handleGraphTypeChange() {
         const isBarChart = graphType.value === 'bar';
-        yearSelect.style.display = isBarChart ? 'inline-block' : 'inline-block';
-        document.getElementById('yearLabel').style.display = isBarChart ? 'inline-block' : 'inline-block';
-        lineChartControls.style.display = isBarChart ? 'none' : 'flex';
+        // Year only applies to the bar chart; the line chart shows every year
+        document.getElementById('yearGroup').style.display = isBarChart ? '' : 'none';
+        lineChartControls.style.display = isBarChart ? 'none' : 'contents';
     }
     
     function fetchCountryData() {
@@ -107,24 +108,23 @@ document.addEventListener('DOMContentLoaded', function() {
                         data: {
                             labels: ['2018', '2019', '2020', '2021', '2022', '2023', '2024'],
                             datasets: filteredData.map((country, index) => {
-                                // Generate a color based on index
-                                const hue = (index * 70) % 360;
-                                const color = `hsla(${hue}, 70%, 60%, 1)`;
+                                const color = Theme.palette[index % Theme.palette.length];
                                 return {
                                     label: country.country,
                                     data: country.years.reverse(), // Reverse to get chronological order
                                     fill: false,
                                     borderColor: color,
                                     backgroundColor: color,
-                                    tension: 0.1,
+                                    tension: 0.3,
+                                    borderWidth: 2,
+                                    pointRadius: 4,
                                     spanGaps: true // Allow gaps for null values
                                 };
                             })
                         },
                         options: {
                             responsive: true,
-                            maintainAspectRatio: true,
-                            aspectRatio: 2,
+                            maintainAspectRatio: false,
                             scales: {
                                 y: {
                                     title: {
@@ -174,16 +174,10 @@ document.addEventListener('DOMContentLoaded', function() {
                         hasNull = true;
                     }
                     
-                    // Create a color array for the bars
-                    const backgroundColors = topCountries.map((_, index) => {
-                        const hue = (index * 36) % 360; // Spread colors across the spectrum
-                        return `hsla(${hue}, 70%, 60%, 0.7)`;
-                    });
-                    
-                    const borderColors = topCountries.map((_, index) => {
-                        const hue = (index * 36) % 360;
-                        return `hsla(${hue}, 70%, 60%, 1)`;
-                    });
+                    // Colour each bar by its AQI category so colour carries meaning
+                    const values = topCountries.map(country => country.years[yearIndex]);
+                    const backgroundColors = values.map(v => v === null ? Theme.grid : Theme.alpha(AQI.color(v), 0.85));
+                    const borderColors = values.map(v => v === null ? Theme.grid : AQI.border(v));
                     
                     chartOptions = {
                         type: 'bar',
@@ -194,13 +188,13 @@ document.addEventListener('DOMContentLoaded', function() {
                                 data: topCountries.map(country => country.years[yearIndex]),
                                 backgroundColor: backgroundColors,
                                 borderColor: borderColors,
-                                borderWidth: 1
+                                borderWidth: 1,
+                                borderRadius: 4
                             }]
                         },
                         options: {
                             responsive: true,
-                            maintainAspectRatio: true,
-                            aspectRatio: 2,
+                            maintainAspectRatio: false,
                             scales: {
                                 y: {
                                     title: {
@@ -231,7 +225,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                             if (value === null) {
                                                 return "Data not available";
                                             }
-                                            return `AQI: ${value}`;
+                                            return `AQI: ${value} (${AQI.label(value)})`;
                                         }
                                     }
                                 }

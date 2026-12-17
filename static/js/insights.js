@@ -68,16 +68,19 @@ function createMonthlyTrendsChart(monthlyData) {
                 label: 'Global Average AQI',
                 data: values,
                 fill: true,
-                backgroundColor: 'rgba(75, 192, 192, 0.2)',
-                borderColor: 'rgb(75, 192, 192)',
-                tension: 0.1,
-                pointBackgroundColor: 'rgb(75, 192, 192)',
+                backgroundColor: Theme.alpha(Theme.brand, 0.12),
+                borderColor: Theme.brand,
+                borderWidth: 2,
+                tension: 0.35,
+                pointBackgroundColor: values.map(v => AQI.color(v)),
+                pointBorderColor: Theme.surface,
                 pointRadius: 5,
                 pointHoverRadius: 8
             }]
         },
         options: {
             responsive: true,
+            maintainAspectRatio: false,
             scales: {
                 y: {
                     beginAtZero: false,
@@ -130,18 +133,20 @@ function createComparativeChart(topCountries, leastCountries) {
                 label: 'AQI Values',
                 data: [...topValues, ...leastValues],
                 backgroundColor: [
-                    ...Array(topLabels.length).fill('rgba(255, 99, 132, 0.7)'),
-                    ...Array(leastLabels.length).fill('rgba(75, 192, 192, 0.7)')
+                    ...topValues.map(v => Theme.alpha(AQI.color(v), 0.85)),
+                    ...leastValues.map(v => Theme.alpha(AQI.color(v), 0.85))
                 ],
                 borderColor: [
-                    ...Array(topLabels.length).fill('rgba(255, 99, 132, 1)'),
-                    ...Array(leastLabels.length).fill('rgba(75, 192, 192, 1)')
+                    ...topValues.map(v => AQI.border(v)),
+                    ...leastValues.map(v => AQI.border(v))
                 ],
-                borderWidth: 1
+                borderWidth: 1,
+                borderRadius: 4
             }]
         },
         options: {
             responsive: true,
+            maintainAspectRatio: false,
             scales: {
                 y: {
                     beginAtZero: true,
@@ -164,7 +169,7 @@ function createComparativeChart(topCountries, leastCountries) {
                 tooltip: {
                     callbacks: {
                         label: function(context) {
-                            return `AQI: ${context.raw.toFixed(1)}`;
+                            return `AQI: ${context.raw.toFixed(1)} (${AQI.label(context.raw)})`;
                         }
                     }
                 }
@@ -283,35 +288,39 @@ function renderFindings(data, citiesData) {
     
     const findings = [
         {
-            icon: '🌡️',
+            icon: 'fa-temperature-half',
             text: `Winter months show approximately ${((getWinterAverage(data.monthly_averages) - getSummerAverage(data.monthly_averages)) / getSummerAverage(data.monthly_averages) * 100).toFixed(0)}% higher pollution levels compared to summer months globally.`
         },
         {
-            icon: '🏙️',
+            icon: 'fa-flag',
             text: `${data.top_polluted_countries[0].country} has the highest annual average AQI of ${data.top_polluted_countries[0].aqi.toFixed(1)}, while ${data.least_polluted_countries[0].country} has the lowest at ${data.least_polluted_countries[0].aqi.toFixed(1)}.`
         },
         {
-            icon: '📅',
+            icon: 'fa-calendar-days',
             text: `${Object.entries(data.monthly_averages).sort((a, b) => b[1] - a[1])[0][0]} is typically the most polluted month globally.`
         },
         {
-            icon: '🔍',
+            icon: 'fa-city',
             text: `${citiesData[0].city}, ${citiesData[0].state} is the most polluted city with an average AQI of ${citiesData[0].avg_aqi.toFixed(1)}.`
         },
         {
-            icon: '🌎',
+            icon: 'fa-earth-asia',
             text: `${getLessAffectedRegion(citiesData)} generally has better air quality than other monitored regions.`
         },
         {
-            icon: '🧪',
+            icon: 'fa-flask',
             text: 'PM2.5 and PM10 particulate matter remain the most significant contributors to poor air quality in highly polluted regions.'
         },
         {
-            icon: '📊',
-            text: `The global average AQI score for 2024 is ${Object.values(data.monthly_averages).reduce((acc, val) => acc + val, 0) / Object.values(data.monthly_averages).length.toFixed(1)}, which falls in the 'Moderate' category.`
+            icon: 'fa-chart-simple',
+            text: (() => {
+                const vals = Object.values(data.monthly_averages);
+                const avg = vals.reduce((acc, val) => acc + val, 0) / vals.length;
+                return `The average AQI across monitored cities for 2024 is ${avg.toFixed(1)}, which falls in the '${AQI.label(avg)}' category.`;
+            })()
         },
         {
-            icon: '🏭',
+            icon: 'fa-industry',
             text: 'Industrial emissions, vehicle exhaust, and residential biomass burning are the three primary sources of air pollution in most affected areas.'
         }
     ];
@@ -321,7 +330,7 @@ function renderFindings(data, citiesData) {
         item.className = 'finding-item';
         
         item.innerHTML = `
-            <span class="finding-icon">${finding.icon}</span>
+            <span class="finding-icon"><i class="fas ${finding.icon}"></i></span>
             <div class="finding-content">${finding.text}</div>
         `;
         

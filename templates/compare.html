@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Compare Countries{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/compare.css') }}">{% endblock %}
+
+{% block content %}
+<header class="page-header fade-in">
+  <h1><i class="fas fa-code-compare"></i> Compare Countries</h1>
+  <p class="lead">
+    Explore analyses, graphs and rankings to understand air quality around the world and compare nations side by side.
+  </p>
+</header>
+
+<div class="tool-grid scroll-animate">
+  <a class="tool-card card card--interactive" href="/trends">
+    <span class="tool-card__icon"><i class="fas fa-chart-line"></i></span>
+    <h3>Trend Analysis</h3>
+    <p>See how each country's air quality changed from 2018 to 2024, with improvements and deteriorations over time.</p>
+    <span class="tool-card__link">View trends <i class="fas fa-arrow-right"></i></span>
+  </a>
+  <a class="tool-card card card--interactive" href="/graphs">
+    <span class="tool-card__icon"><i class="fas fa-chart-column"></i></span>
+    <h3>Interactive Graphs</h3>
+    <p>Pick countries and years to compare AQI side by side as line or bar charts.</p>
+    <span class="tool-card__link">Open graphs <i class="fas fa-arrow-right"></i></span>
+  </a>
+  <a class="tool-card card card--interactive" href="/ranking">
+    <span class="tool-card__icon"><i class="fas fa-ranking-star"></i></span>
+    <h3>Country Rankings</h3>
+    <p>The most and least polluted countries of 2024, and where each nation stands globally.</p>
+    <span class="tool-card__link">View rankings <i class="fas fa-arrow-right"></i></span>
+  </a>
+  <a class="tool-card card card--interactive" href="/insights">
+    <span class="tool-card__icon"><i class="fas fa-lightbulb"></i></span>
+    <h3>Data Insights</h3>
+    <p>Seasonal patterns, hotspots and key findings from the air quality analysis.</p>
+    <span class="tool-card__link">Explore insights <i class="fas fa-arrow-right"></i></span>
+  </a>
+</div>
+
+<h2 class="scroll-animate"><i class="fas fa-earth-americas"></i> Featured comparison: regions</h2>
+<div class="featured card scroll-animate">
+  <p class="featured__intro">Average AQI trends across world regions. Choose regions to compare their air quality over time.</p>
+  <div class="featured__body">
+    <fieldset class="region-selector">
+      <legend>Regions</legend>
+      <label><input type="checkbox" name="region" value="northAmerica" checked> North America</label>
+      <label><input type="checkbox" name="region" value="europe" checked> Europe</label>
+      <label><input type="checkbox" name="region" value="asia" checked> Asia</label>
+      <label><input type="checkbox" name="region" value="africa" checked> Africa</label>
+      <label><input type="checkbox" name="region" value="southAmerica"> South America</label>
+      <label><input type="checkbox" name="region" value="oceania"> Oceania</label>
+    </fieldset>
+    <div class="featured__chart">
+      <canvas id="quickComparisonChart" aria-label="Regional AQI comparison chart" role="img"></canvas>
+    </div>
+  </div>
+  <p class="featured__note"><i class="fas fa-circle-info"></i> Regional averages are illustrative estimates for comparison.</p>
+</div>
+
+<h2 class="scroll-animate"><i class="fas fa-magnifying-glass-chart"></i> Ways to compare</h2>
+<div class="method-grid scroll-animate">
+  <div class="card">
+    <h3><i class="fas fa-calendar-days"></i> Time-based</h3>
+    <p>Compare how air quality changed over months, seasons and years to spot cyclical patterns and long-term trends.</p>
+  </div>
+  <div class="card">
+    <h3><i class="fas fa-industry"></i> Economic activity</h3>
+    <p>Relate air quality to GDP, industrial output and energy use to understand how development affects pollution.</p>
+  </div>
+  <div class="card">
+    <h3><i class="fas fa-scale-balanced"></i> Policy impact</h3>
+    <p>Assess environmental policies by comparing air quality before and after major regulations.</p>
+  </div>
+  <div class="card">
+    <h3><i class="fas fa-users"></i> Population density</h3>
+    <p>Examine how density affects air quality by comparing urban centres with rural areas.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block body_end %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const T = window.Theme;
+    const years = [2018, 2019, 2020, 2021, 2022, 2023, 2024];
+    const regions = {
+      northAmerica: { label: 'North America', data: [12.3, 11.8, 10.7, 11.2, 10.9, 10.3, 9.8] },
+      europe: { label: 'Europe', data: [14.5, 13.9, 12.8, 13.4, 12.6, 12.1, 11.7] },
+      asia: { label: 'Asia', data: [58.7, 54.2, 49.8, 52.3, 51.7, 50.2, 48.5] },
+      africa: { label: 'Africa', data: [45.8, 47.2, 46.9, 48.3, 51.2, 55.6, 57.8] },
+      southAmerica: { label: 'South America', data: [20.3, 19.7, 18.5, 19.2, 18.8, 18.4, 17.9] },
+      oceania: { label: 'Oceania', data: [8.7, 8.2, 7.9, 8.1, 7.8, 7.5, 7.2] }
+    };
+    // Each region keeps the same colour whichever regions are selected
+    Object.keys(regions).forEach((key, i) => { regions[key].color = T.palette[i]; });
+
+    const chart = new Chart(document.getElementById('quickComparisonChart'), {
+      type: 'line',
+      data: { labels: years, datasets: [] },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { position: 'bottom' } },
+        scales: {
+          y: { beginAtZero: true, title: { display: true, text: 'Average AQI' } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+
+    function update() {
+      const selected = [...document.querySelectorAll('input[name="region"]:checked')].map(el => el.value);
+      chart.data.datasets = selected.map(key => ({
+        label: regions[key].label,
+        data: regions[key].data,
+        borderColor: regions[key].color,
+        backgroundColor: T.alpha(regions[key].color, 0.12),
+        pointRadius: 3,
+        borderWidth: 2,
+        tension: 0.3,
+        fill: false
+      }));
+      chart.update();
+    }
+
+    document.querySelectorAll('input[name="region"]').forEach(el => el.addEventListener('change', update));
+    update();
+  });
+</script>
+{% endblock %}

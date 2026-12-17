@@ -2,9 +2,10 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize the map centered on India
     const map = L.map('map').setView([20.5937, 78.9629], 5);
     
-    // Add OpenStreetMap tiles
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    // OpenStreetMap tiles (no API key). city_view.css darkens them to match the theme.
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19
     }).addTo(map);
     
     // Add the legend
@@ -19,23 +20,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // Load initial data (January by default)
     loadCityData('Jan');
     
-    function getMarkerColor(aqi) {
-        if (aqi <= 50) return '#00e400'; // Good
-        if (aqi <= 100) return '#ffff00'; // Moderate
-        if (aqi <= 150) return '#ff7e00'; // Unhealthy for Sensitive Groups
-        if (aqi <= 200) return '#ff0000'; // Unhealthy
-        if (aqi <= 300) return '#99004c'; // Very Unhealthy
-        return '#7e0023'; // Hazardous
-    }
-    
-    function getAQICategory(aqi) {
-        if (aqi <= 50) return 'Good';
-        if (aqi <= 100) return 'Moderate';
-        if (aqi <= 150) return 'Unhealthy for Sensitive Groups';
-        if (aqi <= 200) return 'Unhealthy';
-        if (aqi <= 300) return 'Very Unhealthy';
-        return 'Hazardous';
-    }
+    const getMarkerColor = aqi => AQI.color(aqi);
+    const getAQICategory = aqi => AQI.label(aqi);
     
     function loadCityData(month) {
         // Clear existing markers
@@ -53,8 +39,9 @@ document.addEventListener('DOMContentLoaded', function() {
             .then(response => response.json())
             .then(data => {
                 // Update data status
-                document.getElementById('data-status').textContent = 
-                    `Showing AQI data for ${data.length} cities (${month})`;
+                const monthName = document.querySelector(`#month-selector option[value="${month}"]`).textContent;
+                document.getElementById('data-status').textContent =
+                    `${data.length} cities · ${monthName} 2024`;
                 
                 data.forEach(city => {
                     const markerColor = getMarkerColor(city.aqi);
@@ -64,7 +51,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     const marker = L.circleMarker([city.lat, city.lon], {
                         radius: Math.min(Math.max(city.aqi / 15, 5), 15), // Scale size with AQI
                         fillColor: markerColor,
-                        color: '#000',
+                        color: 'rgba(0, 0, 0, 0.6)',
                         weight: 1,
                         opacity: 1,
                         fillOpacity: 0.8
@@ -72,10 +59,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     
                     // Add a popup with city information
                     marker.bindPopup(`
-                        <strong>${city.city}</strong>
-                        <br>${city.state}
-                        <br>AQI: ${city.aqi}
-                        <br>Category: <span style="color:${markerColor}">${aqiCategory}</span>
+                        <strong>${city.city}</strong><br>
+                        <span style="color: var(--text-muted)">${city.state}</span><br>
+                        AQI <b style="color:${markerColor}">${city.aqi}</b> &middot; ${aqiCategory}
                     `);
                 });
             })
@@ -90,20 +76,12 @@ document.addEventListener('DOMContentLoaded', function() {
         const legend = L.control({position: 'bottomright'});
         
         legend.onAdd = function(map) {
-            const div = L.DomUtil.create('div', 'info legend');
-            const grades = [0, 51, 101, 151, 201, 301];
-            const labels = ['Good', 'Moderate', 'Unhealthy for Sensitive Groups', 'Unhealthy', 'Very Unhealthy', 'Hazardous'];
-            const colors = ['#00e400', '#ffff00', '#ff7e00', '#ff0000', '#99004c', '#7e0023'];
-            
-            div.innerHTML = '<h4>AQI Legend</h4>';
-            
-            // Loop through our density intervals and generate a label with a colored square for each interval
-            for (let i = 0; i < grades.length; i++) {
-                div.innerHTML += 
-                    '<i style="background:' + colors[i] + '"></i> ' +
-                    grades[i] + (grades[i + 1] ? '&ndash;' + (grades[i + 1] - 1) + '<br>' : '+') + 
-                    ' ' + labels[i] + '<br>';
-            }
+            const div = L.DomUtil.create('div', 'map-legend');
+            div.innerHTML = '<h4>AQI</h4>' + AQI.scale.map((lvl, i) => {
+                const min = i === 0 ? 0 : AQI.scale[i - 1].max + 1;
+                const range = lvl.max === Infinity ? `${min}+` : `${min}–${lvl.max}`;
+                return `<i style="background:${lvl.color}"></i>${range} ${lvl.label}`;
+            }).join('<br>');
             
             return div;
         };

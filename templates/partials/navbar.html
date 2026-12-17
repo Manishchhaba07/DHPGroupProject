@@ -1,0 +1,30 @@
+{% set nav_items = [
+  ('/', 'fa-house', 'Dashboard'),
+  ('/trends', 'fa-chart-line', 'Trends'),
+  ('/graphs', 'fa-chart-column', 'Graphs'),
+  ('/ranking', 'fa-ranking-star', 'Rankings'),
+  ('/insights', 'fa-lightbulb', 'Insights'),
+  ('/compare', 'fa-code-compare', 'Compare'),
+  ('/city-view', 'fa-map-location-dot', 'City Map'),
+  ('/about', 'fa-circle-info', 'About'),
+] %}
+<nav class="site-nav" aria-label="Main">
+  <div class="site-nav__inner">
+    <a class="site-nav__brand" href="/">
+      <img src="{{ url_for('static', filename='img/logo.jpeg') }}" alt="" width="34" height="34">
+      AQI <span>Dashboard</span>
+    </a>
+    <button class="site-nav__toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-nav-links">
+      <i class="fas fa-bars"></i>
+    </button>
+    <ul class="site-nav__links" id="site-nav-links">
+      {% for href, icon, label in nav_items %}
+      <li>
+        <a href="{{ href }}"{% if request.path == href %} aria-current="page"{% endif %}>
+          <i class="fas {{ icon }}" aria-hidden="true"></i> {{ label }}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</nav>

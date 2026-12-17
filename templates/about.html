@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">{% endblock %}
+
+{% block content %}
+<header class="page-header fade-in">
+  <h1><i class="fas fa-circle-info"></i> About this project</h1>
+  <p class="lead">Accurate, accessible air quality data to raise environmental awareness and support public health.</p>
+</header>
+
+<section class="about-section card scroll-animate">
+  <h2>Our vision</h2>
+  <p>Access to accurate air quality information is essential for public health and environmental decisions. This dashboard makes complex air quality data easy to explore, understand and act on.</p>
+  <p>Air pollution is one of the greatest environmental health threats of our time, contributing to millions of premature deaths every year. By presenting the data clearly, we hope to support awareness and better policy.</p>
+</section>
+
+<section class="about-section card scroll-animate">
+  <h2>Technology &amp; data sources</h2>
+  <p>Built with modern web technologies and public data sources for accurate, responsive visualisation.</p>
+  <div class="tech-grid">
+    <div class="tech-card">
+      <i class="fas fa-server"></i>
+      <h3>Backend</h3>
+      <ul>
+        <li>Python &amp; Flask: web framework</li>
+        <li>pandas: data processing</li>
+        <li>Gunicorn: production server</li>
+      </ul>
+    </div>
+    <div class="tech-card">
+      <i class="fas fa-laptop-code"></i>
+      <h3>Frontend</h3>
+      <ul>
+        <li>HTML, CSS &amp; JavaScript</li>
+        <li>Chart.js: charts</li>
+        <li>Leaflet: interactive map</li>
+        <li>Font Awesome: icons</li>
+      </ul>
+    </div>
+    <div class="tech-card">
+      <i class="fas fa-database"></i>
+      <h3>Data sources</h3>
+      <ul>
+        <li><a href="https://www.iqair.com/world-air-quality-report" target="_blank" rel="noopener noreferrer">IQAir World Air Quality Report</a></li>
+        <li><a href="https://www.aqi.in/in" target="_blank" rel="noopener noreferrer">AQI.in: Indian city AQI</a></li>
+        <li><a href="https://www.who.int/health-topics/air-pollution" target="_blank" rel="noopener noreferrer">WHO air pollution data</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="about-section card scroll-animate">
+  <h2>About the data</h2>
+  <p>The dashboard uses the Air Quality Index (AQI), a standard indicator of how polluted the air is and what health effects may follow. Values here follow the US EPA scale.</p>
+  <p>The data focuses mainly on PM2.5, fine particles 2.5 micrometres or smaller that can travel deep into the lungs and bloodstream.</p>
+
+  <div class="data-processing">
+    <h3><i class="fas fa-diagram-project"></i> Data processing workflow</h3>
+    <ol>
+      <li>Collection from authoritative sources</li>
+      <li>Cleaning and normalisation of formats</li>
+      <li>Statistical analysis and aggregation</li>
+      <li>Transformation into chart- and map-ready formats</li>
+    </ol>
+  </div>
+
+  <h3 class="scale-title">AQI scale and health implications</h3>
+  <ul class="aqi-scale-list">
+    <li class="aqi-good"><span class="swatch"></span><div><h4>Good <small>0–50</small></h4><p>Air quality is satisfactory, and air pollution poses little or no risk.</p></div></li>
+    <li class="aqi-moderate"><span class="swatch"></span><div><h4>Moderate <small>51–100</small></h4><p>Acceptable; there may be a moderate concern for a very small number of sensitive people.</p></div></li>
+    <li class="aqi-usg"><span class="swatch"></span><div><h4>Unhealthy for Sensitive Groups <small>101–150</small></h4><p>Sensitive groups may experience health effects. The general public is less likely to be affected.</p></div></li>
+    <li class="aqi-unhealthy"><span class="swatch"></span><div><h4>Unhealthy <small>151–200</small></h4><p>Everyone may begin to experience effects; sensitive groups may experience more serious effects.</p></div></li>
+    <li class="aqi-very-unhealthy"><span class="swatch"></span><div><h4>Very Unhealthy <small>201–300</small></h4><p>Health alert: the risk of health effects is increased for everyone.</p></div></li>
+    <li class="aqi-hazardous"><span class="swatch"></span><div><h4>Hazardous <small>301+</small></h4><p>Health warning of emergency conditions: everyone is more likely to be affected.</p></div></li>
+  </ul>
+</section>
+
+<section class="about-section card scroll-animate">
+  <h2>Features</h2>
+  <div class="features">
+    <a class="feature-card" href="/city-view">
+      <i class="fas fa-map-location-dot"></i>
+      <h3>City map</h3>
+      <p>Interactive map of AQI levels across Indian cities, month by month.</p>
+    </a>
+    <a class="feature-card" href="/trends">
+      <i class="fas fa-chart-line"></i>
+      <h3>Trends</h3>
+      <p>Country AQI history from 2018 to 2024 with year-by-year details.</p>
+    </a>
+    <a class="feature-card" href="/compare">
+      <i class="fas fa-code-compare"></i>
+      <h3>Compare</h3>
+      <p>Compare air quality between countries and world regions.</p>
+    </a>
+    <a class="feature-card" href="/insights">
+      <i class="fas fa-lightbulb"></i>
+      <h3>Insights</h3>
+      <p>Seasonal patterns, hotspots and key findings from the data.</p>
+    </a>
+  </div>
+</section>
+
+<section class="about-section card scroll-animate">
+  <h2>How to use this dashboard</h2>
+  <ol class="usage-steps">
+    <li><span class="step-number">1</span><div><h3>Explore the map</h3><p>Open the City Map to see AQI levels across India with interactive markers.</p></div></li>
+    <li><span class="step-number">2</span><div><h3>Track historical data</h3><p>Use Trends to see how air quality changed over time in each country.</p></div></li>
+    <li><span class="step-number">3</span><div><h3>Compare</h3><p>Use Graphs and Rankings to compare countries and regions side by side.</p></div></li>
+    <li><span class="step-number">4</span><div><h3>Gain insights</h3><p>Visit Insights for deeper analysis, patterns and key findings.</p></div></li>
+  </ol>
+</section>
+{% endblock %}
