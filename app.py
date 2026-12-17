@@ -1,11 +1,23 @@
 from flask import Flask, jsonify, request, render_template
 from flask_cors import CORS
+import os
+import re
+
 import pandas as pd
-# import os
 
 # Initialize Flask app
 app = Flask(__name__, static_folder='static', template_folder='templates')
 CORS(app)  # Enable CORS
+
+# Google Analytics 4: set GA_MEASUREMENT_ID (e.g. G-XXXXXXXXXX) in the
+# environment to turn tracking on. Left unset (local dev), no tracking loads.
+_ga_id = os.environ.get('GA_MEASUREMENT_ID', '').strip()
+GA_MEASUREMENT_ID = _ga_id if re.fullmatch(r'G-[A-Z0-9]+', _ga_id) else None
+
+
+@app.context_processor
+def inject_analytics():
+    return {'ga_measurement_id': GA_MEASUREMENT_ID}
 
 # ========== PAGE ROUTES ==========
 

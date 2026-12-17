@@ -26,6 +26,7 @@ _Last updated: 2026-12-17 (unified theme)_
   2. The page stylesheet (the `styles` block).
   3. Chart.js 4.6.3, only when the route passes `use_charts=True`.
   4. `static/js/site.js` (deferred), then the page script (the `scripts` block, deferred).
+  5. The Google Analytics 4 tag, only when the `GA_MEASUREMENT_ID` environment variable holds a valid `G-…` ID. `app.py` injects it into every template as `ga_measurement_id`.
 - Shared partials: `templates/partials/navbar.html` and `templates/partials/footer.html`.
 - **`theme.css` is the single source of truth** for tokens and shared components. Page stylesheets only add page-specific layout.
 - **`site.js`** provides:
@@ -183,3 +184,4 @@ The US EPA scale is defined once in CSS (`--aqi-*`) and once in JS (`AQI.scale` 
 | 2026-12-17 | **Unified theme and layout.** Moved pages to Jinja templates with a shared base, navbar and footer. Added `theme.css` tokens and components and `site.js` (AQI helpers, chart defaults, nav toggle, scroll reveal). Removed welcome pop-ups. Restyled every page on the shared system. Home and About were rebuilt. Rankings and Insights moved from purple to teal, and About from blue to teal. Graphs bars are coloured by AQI. City Map is dark with a themed legend. CDNs pinned. Dead files removed. | `app.py`, `templates/*`, `static/css/*`, `static/js/*` | Fix design issues 1–13 and make all pages one product |
 | 2026-12-17 | Added data source credits (AQI.in, IQAir, AirNow) and the inspiration video credit to a new About section, the footer and the README. Anchor links now clear the navbar. | `templates/about.html`, `templates/partials/footer.html`, `static/css/about.css`, `static/css/theme.css`, `README.md` | Credit the scraped data sources and the project's inspiration |
 | 2026-12-17 | Removed the link to the inspiration video; the credit stays as plain text. | `templates/about.html`, `templates/partials/footer.html`, `README.md` | Requested by the project owner |
+| 2026-12-17 | Added optional Google Analytics 4. The tag loads only when `GA_MEASUREMENT_ID` is set; a privacy note then appears on the About page (`#privacy`) and in the footer. | `app.py`, `templates/base.html`, `templates/about.html`, `templates/partials/footer.html`, `README.md` | Count visits on the live site |

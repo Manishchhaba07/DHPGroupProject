@@ -62,6 +62,7 @@ The repo includes a `render.yaml` blueprint. On Render, choose **New → Bluepri
 - Build command: `pip install -r requirements.txt`
 - Start command: `gunicorn app:app --bind 0.0.0.0:$PORT`
 - Environment variable: `PYTHON_VERSION=3.11.9`
+- Optional: `GA_MEASUREMENT_ID=G-XXXXXXXXXX` to turn on Google Analytics 4 visit tracking. When it isn't set (for example when running locally), no analytics code is loaded.
 
 ## Data
 

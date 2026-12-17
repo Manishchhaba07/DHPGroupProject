@@ -161,5 +161,12 @@
     This is a student project made for educational purposes. It is not affiliated with or endorsed by any of the sources above.
     Figures reflect the data at the time it was collected and may differ from current readings.
   </p>
+  {% if ga_measurement_id %}
+  <p class="credit-note" id="privacy">
+    <i class="fas fa-chart-pie"></i> This site uses Google Analytics to count visits and see which pages are popular.
+    It collects anonymous usage data such as pages viewed, approximate location and device type, and does not collect names or contact details.
+    See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses this data</a>.
+  </p>
+  {% endif %}
 </section>
 {% endblock %}
