@@ -79,6 +79,6 @@ The data was collected by web scraping the sources below and saved as these CSV 
 - [IQAir](https://www.iqair.com/in-en/air-quality/india/rajasthan): air quality data and rankings for Indian cities and countries worldwide
 - [AirNow (US EPA)](https://www.airnow.gov/aqi/aqi-basics/): AQI categories, colour scale and health guidance
 
-**Inspiration:** the idea to build this project and raise awareness about air pollution among students came from [Dhruv Rathee's video on air pollution](https://youtu.be/Fzs5fEbT4ic).
+**Inspiration:** the idea to build this project and raise awareness about air pollution among students came from Dhruv Rathee's video on air pollution.
 
 This is a student project made for educational purposes and is not affiliated with or endorsed by any of the sources above.
